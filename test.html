@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harvest Table | Fresh Food Delivered</title>
+  <style>
+    :root {
+      --cream: #fff8f0;
+      --brown: #5c3a21;
+      --gold: #f2bf74;
+      --olive: #56613d;
+      --green: #3d6b48;
+      --text: #2f2a24;
+      --soft: #f5eee8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: linear-gradient(180deg, #fff8f0 0%, #f8efe7 100%);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1140px, 92vw);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 1.5rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: 0.06em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav a {
+      color: var(--brown);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 2rem;
+      padding: 3rem 0 4rem;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.8rem, 4vw, 4.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.05rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-copy p {
+      max-width: 44rem;
+      font-size: 1.05rem;
+      margin-bottom: 1.8rem;
+      color: #53433a;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      background: var(--brown);
+      color: white;
+      box-shadow: 0 18px 40px rgba(92, 58, 33, 0.16);
+    }
+
+    .button.secondary {
+      border: 1px solid rgba(92, 58, 33, 0.18);
+      color: var(--brown);
+      background: white;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero-image {
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(85, 55, 33, 0.14);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 30px rgba(95, 69, 42, 0.08);
+    }
+
+    .feature-card h3 {
+      margin: 1rem 0 0.6rem;
+      font-size: 1.05rem;
+      color: var(--brown);
+    }
+
+    .feature-card p {
+      color: #6b5a4a;
+      font-size: 0.97rem;
+    }
+
+    .section {
+      padding: 3rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-title span {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      color: var(--gold);
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      color: var(--brown);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(90, 57, 26, 0.12);
+      transition: transform 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .menu-card-content {
+      padding: 1.5rem;
+    }
+
+    .menu-card h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+    }
+
+    .menu-card p {
+      color: #6d5f54;
+      margin-bottom: 1rem;
+    }
+
+    .menu-card .price {
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial {
+      background: var(--soft);
+      border-radius: 28px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: '�';
+      position: absolute;
+      font-size: 4rem;
+      color: rgba(86, 97, 61, 0.15);
+      top: 1rem;
+      left: 1.2rem;
+    }
+
+    .testimonial p {
+      margin-bottom: 1.5rem;
+      color: #4e4238;
+    }
+
+    .testimonial strong {
+      display: block;
+      color: var(--brown);
+      font-size: 0.98rem;
+    }
+
+    footer {
+      padding: 2.5rem 0 1rem;
+      border-top: 1px solid rgba(92, 58, 33, 0.08);
+      color: #6d5f54;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .features,
+      .menu-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      nav {
+        justify-content: flex-start;
+      }
+
+      .hero-copy h1 {
+        font-size: 2.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">Harvest Table</div>
+        <nav>
+          <a href="#menu">Menu</a>
+          <a href="#features">Why Us</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#order">Order</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span style="color: var(--olive); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;">Farm-fresh. Home style.</span>
+          <h1>Delicious meals made from local ingredients, delivered to your door.</h1>
+          <p>Harvest Table brings seasonal recipes, handcrafted bowls, and gourmet favorites to your table with fast delivery and friendly service.</p>
+          <div class="hero-buttons">
+            <a class="button primary" href="#order">Order Now</a>
+            <a class="button secondary" href="#menu">Explore Menu</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Fresh food bowl" />
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="features">
+          <article class="feature-card">
+            <h3>Seasonal Ingredients</h3>
+            <p>Every meal is built around fresh produce sourced from local farms, chosen for flavor and quality.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Chef-crafted</h3>
+            <p>Our menu is designed by chefs who know how to balance nourishing ingredients with crave-worthy taste.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Fast Delivery</h3>
+            <p>From kitchen to doorstep in under 45 minutes, with packaging that keeps your food warm and beautiful.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="menu" class="section">
+        <div class="section-title">
+          <span>Featured dishes</span>
+          <h2>Fresh favorites from our kitchen</h2>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="Grilled salmon" />
+            <div class="menu-card-content">
+              <h3>Herb-Grilled Salmon</h3>
+              <p>Salmon fillet with lemon-caper butter, roasted vegetables, and a bed of wild rice.</p>
+              <div class="price">$18.50</div>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80" alt="Avocado toast" />
+            <div class="menu-card-content">
+              <h3>Garden Avocado Toast</h3>
+              <p>Rustic sourdough, smashed avocado, microgreens, and roasted cherry tomatoes.</p>
+              <div class="price">$12.00</div>
+            </div>
+          </article>
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80" alt="Bowl of pasta" />
+            <div class="menu-card-content">
+              <h3>Truffle Mushroom Pasta</h3>
+              <p>Cremini mushrooms, truffle oil, parmesan, and fresh herbs over handmade linguine.</p>
+              <div class="price">$16.75</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section">
+        <div class="section-title">
+          <span>Happy guests</span>
+          <h2>What people are saying</h2>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <p>The food arrived warm, tasted incredible, and felt like a restaurant meal at home. Harvest Table is my new go-to for weeknight dinner.</p>
+            <strong>Maya R.</strong>
+          </article>
+          <article class="testimonial">
+            <p>Fresh, flavorful, and perfectly packaged. The team balances healthy ingredients with rich, satisfying flavor every time.</p>
+            <strong>Alex T.</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-row">
+        <div>
+          <strong>Harvest Table</strong>
+          <p>Food delivery crafted from farm-fresh ingredients and thoughtful menus.</p>
+        </div>
+        <a class="button primary" href="#order">Start your order</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
